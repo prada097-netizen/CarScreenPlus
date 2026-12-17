@@ -1,5 +1,5 @@
 Package: com.seyeon.carscreenplus
-Version: 1.0.1
+Version: 1.0.2
 Architecture: iphoneos-arm64
 Maintainer: seyeon
 Installed-Size: 512
@@ -7,11 +7,11 @@ Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, firmware (>= 15.0)
 Conflicts: com.cortex.carplayenable, com.seyeon.carplayenable17, com.seyeon.widedash
 Replaces: com.seyeon.carplayenable17, com.seyeon.widedash
 Provides: com.seyeon.carplayenable17, com.seyeon.widedash
-Filename: debs/com.seyeon.carscreenplus_1.0.1_iphoneos-arm64.deb
-Size: 67548
-MD5sum: 05a17fca5a186b799ce1cbc757e2adb6
-SHA1: ce62d0a1b2b871f331626376ae94e1b2c4dc494e
-SHA256: a2451a3233d357e5bb5e550e2da1fffe5640c9ae717757ed78a831a7cfc4c30b
+Filename: debs/com.seyeon.carscreenplus_1.0.2_iphoneos-arm64.deb
+Size: 67660
+MD5sum: 577b4b28c01b437b759ebf2090028bf0
+SHA1: e21164a24dd7ebaa7e641aeebd0f10c21d22c1fe
+SHA256: e178f1f9e582afdf4ebb763936de8ce563467b601febdbcbe0874a5998a360e5
 Section: Tweaks
 Description: Full-screen CarPlay apps for wide screens (Hyundai, Kia, Genesis; tested on Kia EV9). iOS 15-17 rootless. Use only while parked.
 Author: seyeon (based on CarPlayEnable by Ethan Arbuckle, Apache 2.0)

@@ -29,7 +29,9 @@ Sileo에 저장소 추가: `https://prada097-netizen.github.io/CarScreenPlus/`
 설정 → CarScreen+ → 진단 로그 복사 후 [Issues](https://github.com/prada097-netizen/CarScreenPlus/issues)에 붙여 주세요.
 
 ## 후원
-무료입니다. 도움이 되셨다면 [Ko-fi로 후원](https://ko-fi.com/carscreenplus)해 주세요.
+무료입니다. 도움이 되셨다면 후원해 주세요.
+- 해외 / Worldwide: [Ko-fi](https://ko-fi.com/carscreenplus)
+- 국내: [카카오페이](https://qr.kakaopay.com/FFQbLAnIy)
 
 ## 빌드
 Theos (rootless) + Apple clang 13 툴체인. iOS 17의 arm64e 서명 검사 때문에 정적 Objective-C 클래스를 쓰지 않고 런타임에 클래스를 만들며, `tools/fix_arm64e.py`로 arm64e 헤더를 보정합니다.

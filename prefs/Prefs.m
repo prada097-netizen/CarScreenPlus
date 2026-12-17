@@ -199,7 +199,7 @@ static void root_switchChanged(id self, SEL _cmd, UISwitch *sender)
 static void copyLogs(UIViewController *vc)
 {
     NSMutableString *all = [NSMutableString string];
-    [all appendFormat:@"CarScreen+ 1.0.1 / iOS %@ / %@\n", [[UIDevice currentDevice] systemVersion], [[UIDevice currentDevice] model]];
+    [all appendFormat:@"CarScreen+ 1.0.2 / iOS %@ / %@\n", [[UIDevice currentDevice] systemVersion], [[UIDevice currentDevice] model]];
     NSFileManager *fm = [NSFileManager defaultManager];
     NSArray *files = [[fm contentsOfDirectoryAtPath:CPE_LOG_DIR error:nil] sortedArrayUsingSelector:@selector(compare:)];
     for (NSString *file in files)
