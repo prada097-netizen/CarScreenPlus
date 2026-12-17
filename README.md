@@ -15,6 +15,7 @@ Run any app **full screen** on your car's CarPlay display — sized for wide scr
 - 와이드 화면 맞춤: 늘리기 / 채우기(비율 유지) / 영상 꽉 채우기(16:9 영상 좌우 끝까지)
 - 전체 화면 버튼 자동 숨김 (화면을 한 번 누르면 다시 표시, 두 번 누르면 전체 화면 해제)
 - 가로/세로 회전 대응, 진단 로그 복사
+- 설정 화면 한국어·영어 지원 (아이폰 언어에 따라 자동 전환)
 
 ## 설치
 Sileo에 저장소 추가: `https://prada097-netizen.github.io/CarScreenPlus/`
@@ -53,10 +54,11 @@ Apache License 2.0. [CarPlayEnable (carplay-cast)](https://github.com/EthanArbuc
 > ⚠️ **Never watch video while driving. Use only while parked.**
 
 ### Features
-- Run regular apps such as YouTube and Chrome on the CarPlay screen (Settings → CarScreen+ → Launch on CarPlay now)
+- Run regular apps such as YouTube and Chrome on the CarPlay screen (Settings → CarScreen+ → Launch on CarPlay Now)
 - Wide-screen fit modes: Stretch / Fill (keeps aspect ratio) / Video fill (16:9 video edge to edge)
 - Auto-hiding fullscreen button (tap once to show it, double-tap to leave fullscreen)
 - Portrait/landscape rotation handling, diagnostic log copy
+- Settings screen in English and Korean (follows your iPhone language)
 
 ### Install
 Add this repo in Sileo: `https://prada097-netizen.github.io/CarScreenPlus/`
@@ -68,10 +70,9 @@ Add this repo in Sileo: `https://prada097-netizen.github.io/CarScreenPlus/`
 ### Known limitations
 - DRM apps such as Netflix and Disney+ may show a black video (iOS protection).
 - Portrait-only screens (e.g. the YouTube home screen) open in portrait and switch to landscape after a moment.
-- The settings screen is currently in Korean.
 
 ### Reporting problems
-Settings → CarScreen+ → Copy diagnostic log, then paste it into [Issues](https://github.com/prada097-netizen/CarScreenPlus/issues).
+Settings → CarScreen+ → Copy Diagnostic Log, then paste it into [Issues](https://github.com/prada097-netizen/CarScreenPlus/issues).
 
 ### Support
 CarScreen+ is free. If it helps you, you can support it on [Ko-fi](https://ko-fi.com/carscreenplus).

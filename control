@@ -1,6 +1,6 @@
 Package: com.seyeon.carscreenplus
 Name: CarScreen+
-Version: 1.0.2
+Version: 1.0.3
 Architecture: iphoneos-arm64
 Description: Full-screen CarPlay apps for wide screens (Hyundai, Kia, Genesis; tested on Kia EV9). iOS 15-17 rootless. Use only while parked.
 Maintainer: seyeon

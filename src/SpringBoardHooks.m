@@ -240,7 +240,7 @@ static void cpe_drawCarplayPlaceholder(id self, SEL _cmd)
         {
             UILabel *label = [[UILabel alloc] initWithFrame:[backgroundView bounds]];
             [label setAutoresizingMask:UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight];
-            [label setText:@"CarPlay 화면에서 실행 중"];
+            [label setText:CPE_L(@"CarPlay 화면에서 실행 중", @"Running on CarPlay")];
             [label setTextAlignment:NSTextAlignmentCenter];
             [label setTextColor:[UIColor whiteColor]];
             [label setFont:[UIFont systemFontOfSize:22 weight:UIFontWeightSemibold]];

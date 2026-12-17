@@ -1,1 +1,1 @@
-#define WD_DONATE_LINKS @[ @[ @"Ko-fi로 후원하기", @"https://ko-fi.com/carscreenplus" ], @[ @"카카오페이로 후원하기", @"https://qr.kakaopay.com/FFQbLAnIy" ] ]
+#define WD_DONATE_LINKS @[ @[ CPE_L(@"Ko-fi로 후원하기", @"Support on Ko-fi"), @"https://ko-fi.com/carscreenplus" ], @[ CPE_L(@"카카오페이로 후원하기 (국내)", @"KakaoPay (Korea only)"), @"https://qr.kakaopay.com/FFQbLAnIy" ] ]

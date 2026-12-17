@@ -60,6 +60,19 @@ CPE_EXTERN Class CPEFirstClass(NSArray<NSString *> *names);
 
 #define CARPLAY_DOCK_WIDTH 40
 
+// ---- Language: Korean when the iPhone's first preferred language is Korean, otherwise English ----
+static inline BOOL CPEIsKorean(void)
+{
+    static int cached = -1;
+    if (cached < 0)
+    {
+        NSString *lang = [[NSLocale preferredLanguages] firstObject];
+        cached = (lang && [lang hasPrefix:@"ko"]) ? 1 : 0;
+    }
+    return cached == 1;
+}
+#define CPE_L(ko, en) (CPEIsKorean() ? (ko) : (en))
+
 // ---- Preferences (plain C: this binary must not define any Objective-C classes,
 // because iOS 17 requires signed class metadata that the Linux toolchain can't produce) ----
 typedef NS_ENUM(NSInteger, CRDockAlignment) { CRDockAlignmentLeft = 0, CRDockAlignmentRight, CRDockAlignmentAuto };

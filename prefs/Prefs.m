@@ -5,7 +5,7 @@
 
 void CPELog(NSString *format, ...) {}   // the settings bundle doesn't log
 
-// Donation links shown under "후원". Each entry: @[title, url]. Filled in from DonateLinks.h at build time.
+// Donation links shown under "Support". Each entry: @[title, url]. Filled in from DonateLinks.h at build time.
 #import "DonateLinks.h"
 static NSArray *donateLinks(void)
 {
@@ -43,7 +43,7 @@ static void requestAppList(void)
 static void showMessage(UIViewController *vc, NSString *title, NSString *message)
 {
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:title message:message preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"확인" style:UIAlertActionStyleDefault handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:CPE_L(@"확인", @"OK") style:UIAlertActionStyleDefault handler:nil]];
     [vc presentViewController:alert animated:YES completion:nil];
 }
 
@@ -114,12 +114,12 @@ static NSString *root_header(id self, SEL _cmd, UITableView *tv, NSInteger secti
 {
     switch (section)
     {
-        case CPESectionLaunch: return @"앱";
-        case CPESectionScale: return @"화면 맞춤";
-        case CPESectionOptions: return @"옵션";
-        case CPESectionDock: return @"버튼 막대 위치";
-        case CPESectionDiagnostics: return @"진단";
-        case CPESectionSupport: return [donateLinks() count] ? @"후원" : nil;
+        case CPESectionLaunch: return CPE_L(@"앱", @"Apps");
+        case CPESectionScale: return CPE_L(@"화면 맞춤", @"Screen Fit");
+        case CPESectionOptions: return CPE_L(@"옵션", @"Options");
+        case CPESectionDock: return CPE_L(@"버튼 막대 위치", @"Button Bar Position");
+        case CPESectionDiagnostics: return CPE_L(@"진단", @"Diagnostics");
+        case CPESectionSupport: return [donateLinks() count] ? CPE_L(@"후원", @"Support") : nil;
     }
     return nil;
 }
@@ -128,11 +128,11 @@ static NSString *root_footer(id self, SEL _cmd, UITableView *tv, NSInteger secti
 {
     switch (section)
     {
-        case CPESectionLaunch: return @"CarPlay 홈 화면 아이콘이 안 보이면 '지금 CarPlay로 실행'에서 바로 띄울 수 있습니다.";
-        case CPESectionScale: return @"늘리기: 화면을 꽉 채우고 옆으로 늘어납니다 (원래 CarPlayEnable 방식). 채우기: 비율을 유지하고 위아래가 잘립니다. 영상 꽉 채우기: 16:9 영상의 좌우 여백까지 없애고, 위아래가 많이 잘립니다.";
-        case CPESectionOptions: return @"테스트 모드를 켜면 CarPlay 대신 폰 화면에 가로로 띄웁니다. 전체 화면에서는 모서리의 작은 버튼으로 버튼 막대를 다시 불러옵니다.";
-        case CPESectionDiagnostics: return @"문제가 있으면 '진단 로그 복사'를 누른 뒤 붙여넣어 보내주세요.\n\n원본: CarPlayEnable by Ethan Arbuckle (Apache 2.0)";
-        case CPESectionSupport: return [donateLinks() count] ? @"CarScreen+는 무료입니다. 도움이 되셨다면 후원해 주세요. 운전 중에는 영상을 보지 마세요." : nil;
+        case CPESectionLaunch: return CPE_L(@"CarPlay 홈 화면 아이콘이 안 보이면 '지금 CarPlay로 실행'에서 바로 띄울 수 있습니다.", @"If an app icon doesn't show on the CarPlay home screen, open it directly from 'Launch on CarPlay Now'.");
+        case CPESectionScale: return CPE_L(@"늘리기: 화면을 꽉 채우고 옆으로 늘어납니다 (원래 CarPlayEnable 방식). 채우기: 비율을 유지하고 위아래가 잘립니다. 영상 꽉 채우기: 16:9 영상의 좌우 여백까지 없애고, 위아래가 많이 잘립니다.", @"Stretch: fills the screen and stretches sideways (original CarPlayEnable behavior). Fill: keeps the aspect ratio and crops the top and bottom. Video Fill: removes the side bars of 16:9 video too, cropping more of the top and bottom.");
+        case CPESectionOptions: return CPE_L(@"테스트 모드를 켜면 CarPlay 대신 폰 화면에 가로로 띄웁니다. 전체 화면에서는 모서리의 작은 버튼으로 버튼 막대를 다시 불러옵니다.", @"Test mode shows the app sideways on the phone instead of CarPlay. In full screen, tap the small corner button to bring back the button bar.");
+        case CPESectionDiagnostics: return CPE_L(@"문제가 있으면 '진단 로그 복사'를 누른 뒤 붙여넣어 보내주세요.\n\n원본: CarPlayEnable by Ethan Arbuckle (Apache 2.0)", @"Having trouble? Tap 'Copy Diagnostic Log' and paste it into a GitHub issue.\n\nBased on CarPlayEnable by Ethan Arbuckle (Apache 2.0)");
+        case CPESectionSupport: return [donateLinks() count] ? CPE_L(@"CarScreen+는 무료입니다. 도움이 되셨다면 후원해 주세요. 운전 중에는 영상을 보지 마세요.", @"CarScreen+ is free. If it helps you, please consider supporting it. Never watch video while driving.") : nil;
     }
     return nil;
 }
@@ -143,11 +143,11 @@ static UITableViewCell *root_cell(id self, SEL _cmd, UITableView *tv, NSIndexPat
     switch (indexPath.section)
     {
         case CPESectionLaunch:
-            [[cell textLabel] setText:(indexPath.row == 0) ? @"지금 CarPlay로 실행" : @"CarPlay 홈 화면에 표시할 앱"];
+            [[cell textLabel] setText:(indexPath.row == 0) ? CPE_L(@"지금 CarPlay로 실행", @"Launch on CarPlay Now") : CPE_L(@"CarPlay 홈 화면에 표시할 앱", @"Apps on CarPlay Home Screen")];
             [cell setAccessoryType:UITableViewCellAccessoryDisclosureIndicator];
             break;
         case CPESectionScale:
-            [[cell textLabel] setText:@[ @"늘리기 (꽉 채움)", @"채우기 (비율 유지, 잘림)", @"영상 꽉 채우기 (16:9 영상 좌우 끝까지)" ][indexPath.row]];
+            [[cell textLabel] setText:@[ CPE_L(@"늘리기 (꽉 채움)", @"Stretch (fill completely)"), CPE_L(@"채우기 (비율 유지, 잘림)", @"Fill (keep ratio, crop)"), CPE_L(@"영상 꽉 채우기 (16:9 영상 좌우 끝까지)", @"Video Fill (16:9 video edge to edge)") ][indexPath.row]];
             [cell setAccessoryType:(CPEScaleMode() == indexPath.row) ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone];
             break;
         case CPESectionOptions:
@@ -157,12 +157,12 @@ static UITableViewCell *root_cell(id self, SEL _cmd, UITableView *tv, NSIndexPat
             [toggle addTarget:self action:NSSelectorFromString(@"optionSwitchChanged:") forControlEvents:UIControlEventValueChanged];
             if (indexPath.row == 0)
             {
-                [[cell textLabel] setText:@"전체 화면으로 시작"];
+                [[cell textLabel] setText:CPE_L(@"전체 화면으로 시작", @"Start in Full Screen")];
                 [toggle setOn:CPEStartFullscreen()];
             }
             else
             {
-                [[cell textLabel] setText:@"테스트 모드 (폰 화면에 띄우기)"];
+                [[cell textLabel] setText:CPE_L(@"테스트 모드 (폰 화면에 띄우기)", @"Test Mode (show on phone)")];
                 [toggle setOn:CPETestOnMainScreen()];
             }
             [cell setAccessoryView:toggle];
@@ -171,13 +171,13 @@ static UITableViewCell *root_cell(id self, SEL _cmd, UITableView *tv, NSIndexPat
         }
         case CPESectionDock:
         {
-            NSArray *titles = @[@"왼쪽", @"오른쪽", @"자동"];
+            NSArray *titles = @[CPE_L(@"왼쪽", @"Left"), CPE_L(@"오른쪽", @"Right"), CPE_L(@"자동", @"Auto")];
             [[cell textLabel] setText:titles[indexPath.row]];
             [cell setAccessoryType:(CPEDockAlignment() == indexPath.row) ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone];
             break;
         }
         case CPESectionDiagnostics:
-            [[cell textLabel] setText:(indexPath.row == 0) ? @"진단 로그 복사" : @"로그 지우기"];
+            [[cell textLabel] setText:(indexPath.row == 0) ? CPE_L(@"진단 로그 복사", @"Copy Diagnostic Log") : CPE_L(@"로그 지우기", @"Clear Logs")];
             [[cell textLabel] setTextColor:[UIColor systemBlueColor]];
             break;
         case CPESectionSupport:
@@ -199,7 +199,7 @@ static void root_switchChanged(id self, SEL _cmd, UISwitch *sender)
 static void copyLogs(UIViewController *vc)
 {
     NSMutableString *all = [NSMutableString string];
-    [all appendFormat:@"CarScreen+ 1.0.2 / iOS %@ / %@\n", [[UIDevice currentDevice] systemVersion], [[UIDevice currentDevice] model]];
+    [all appendFormat:@"CarScreen+ 1.0.3 / iOS %@ / %@\n", [[UIDevice currentDevice] systemVersion], [[UIDevice currentDevice] model]];
     NSFileManager *fm = [NSFileManager defaultManager];
     NSArray *files = [[fm contentsOfDirectoryAtPath:CPE_LOG_DIR error:nil] sortedArrayUsingSelector:@selector(compare:)];
     for (NSString *file in files)
@@ -216,10 +216,10 @@ static void copyLogs(UIViewController *vc)
     }
     if ([files count] == 0)
     {
-        [all appendString:@"\n(로그 없음 - 설치 후 Userspace 재시작을 했는지 확인)"];
+        [all appendString:CPE_L(@"\n(로그 없음 - 설치 후 Userspace 재시작을 했는지 확인)", @"\n(no logs - did you do a userspace reboot after installing?)")];
     }
     [[UIPasteboard generalPasteboard] setString:all];
-    showMessage(vc, @"복사됨", [NSString stringWithFormat:@"로그 %lu개를 복사했습니다. 채팅에 붙여넣어 주세요.", (unsigned long)[files count]]);
+    showMessage(vc, CPE_L(@"복사됨", @"Copied"), [NSString stringWithFormat:CPE_L(@"로그 %lu개를 복사했습니다. 채팅에 붙여넣어 주세요.", @"Copied %lu log file(s). Paste them into your report."), (unsigned long)[files count]]);
 }
 
 static void root_didSelect(id self, SEL _cmd, UITableView *tv, NSIndexPath *indexPath)
@@ -233,7 +233,7 @@ static void root_didSelect(id self, SEL _cmd, UITableView *tv, NSIndexPath *inde
             NSArray *apps = appListOf(self);
             if (!apps)
             {
-                showMessage(vc, nil, @"앱 목록을 불러오는 중입니다. 잠시 후 다시 눌러주세요.");
+                showMessage(vc, nil, CPE_L(@"앱 목록을 불러오는 중입니다. 잠시 후 다시 눌러주세요.", @"Loading the app list. Please try again in a moment."));
                 requestAppList();
                 return;
             }
@@ -260,7 +260,7 @@ static void root_didSelect(id self, SEL _cmd, UITableView *tv, NSIndexPath *inde
                 {
                     [fm removeItemAtPath:[CPE_LOG_DIR stringByAppendingPathComponent:file] error:nil];
                 }
-                showMessage(vc, nil, @"로그를 지웠습니다.");
+                showMessage(vc, nil, CPE_L(@"로그를 지웠습니다.", @"Logs cleared."));
             }
             break;
         case CPESectionSupport:
@@ -289,9 +289,9 @@ static NSString *list_footer(id self, SEL _cmd, UITableView *tv, NSInteger secti
 {
     if (modeOf(self) == CPEAppListModeLaunch)
     {
-        return @"앱을 누르면 CarPlay 화면(테스트 모드면 폰 화면)에 띄웁니다.";
+        return CPE_L(@"앱을 누르면 CarPlay 화면(테스트 모드면 폰 화면)에 띄웁니다.", @"Tap an app to open it on the CarPlay screen (or on the phone in test mode).");
     }
-    return @"체크된 앱이 CarPlay 홈 화면에 나타납니다. 바뀐 내용이 안 보이면 CarPlay를 다시 연결하세요.";
+    return CPE_L(@"체크된 앱이 CarPlay 홈 화면에 나타납니다. 바뀐 내용이 안 보이면 CarPlay를 다시 연결하세요.", @"Checked apps appear on the CarPlay home screen. Reconnect CarPlay if changes don't show up.");
 }
 
 static UITableViewCell *list_cell(id self, SEL _cmd, UITableView *tv, NSIndexPath *indexPath)
@@ -349,7 +349,7 @@ static UIViewController *makeAppList(NSArray *apps, CPEAppListMode mode)
     UITableViewController *vc = [(UITableViewController *)[gListClass alloc] initWithStyle:UITableViewStyleInsetGrouped];
     objc_setAssociatedObject(vc, &kAppListKey, apps, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     objc_setAssociatedObject(vc, &kModeKey, @(mode), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    [vc setTitle:(mode == CPEAppListModeLaunch) ? @"CarPlay로 실행" : @"홈 화면에 표시할 앱"];
+    [vc setTitle:(mode == CPEAppListModeLaunch) ? CPE_L(@"CarPlay로 실행", @"Launch on CarPlay") : CPE_L(@"홈 화면에 표시할 앱", @"Apps on Home Screen")];
     return vc;
 }
 
