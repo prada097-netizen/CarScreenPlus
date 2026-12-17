@@ -21,7 +21,7 @@ Run any app **full screen** on your car's CarPlay display — sized for wide scr
 Sileo에 저장소 추가: `https://prada097-netizen.github.io/CarScreenPlus/`
 
 - 대상: iOS 15–17 rootless 탈옥 (Dopamine 등), arm64e
-- **RootHide** 사용자는 받은 .deb를 RootHide Patcher로 변환한 뒤 설치하세요.
+- **RootHide** 사용자도 같은 저장소에서 바로 설치할 수 있습니다 (RootHide용 패키지 포함, 변환 필요 없음).
 - 확인된 환경: iPhone 15 Pro / iOS 17.0.3 / Dopamine RootHide / Kia EV9. 다른 환경은 제보 부탁드립니다.
 
 ## 알려진 제한
@@ -37,7 +37,7 @@ Sileo에 저장소 추가: `https://prada097-netizen.github.io/CarScreenPlus/`
 - 국내: [카카오페이](https://qr.kakaopay.com/FFQbLAnIy)
 
 ## 빌드
-Theos (rootless) + Apple clang 13 툴체인. iOS 17의 arm64e 서명 검사 때문에 정적 Objective-C 클래스를 쓰지 않고 런타임에 클래스를 만들며, `tools/fix_arm64e.py`로 arm64e 헤더를 보정합니다.
+Theos (rootless) + Apple clang 13 툴체인. iOS 17의 arm64e 서명 검사 때문에 정적 Objective-C 클래스를 쓰지 않고 런타임에 클래스를 만들며, `tools/fix_arm64e.py`로 arm64e 헤더를 보정합니다. RootHide용 패키지는 `tools/roothide_convert.sh`로 만듭니다.
 ```
 make package FINALPACKAGE=1
 ```
@@ -64,7 +64,7 @@ Apache License 2.0. [CarPlayEnable (carplay-cast)](https://github.com/EthanArbuc
 Add this repo in Sileo: `https://prada097-netizen.github.io/CarScreenPlus/`
 
 - Requires: iOS 15–17 rootless jailbreak (e.g. Dopamine), arm64e
-- **RootHide** users: convert the .deb with RootHide Patcher before installing.
+- **RootHide** users can install straight from the same repo too (a RootHide build is included, no conversion needed).
 - Tested: iPhone 15 Pro / iOS 17.0.3 / Dopamine RootHide / Kia EV9. Reports from other setups are welcome.
 
 ### Known limitations
