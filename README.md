@@ -1,5 +1,7 @@
 # CarScreen+ — 와이드 화면용 CarPlay 전체 화면 트윅
 
+**[English below](#english)**
+
 CarPlay 화면에 아무 앱이나 **전체 화면**으로 띄우는 탈옥 트윅입니다. 현대·기아·제네시스처럼 와이드 화면을 쓰는 차에서도 좌우 빈 공간 없이 꽉 채우도록 만들었습니다. (현재 기아 EV9에서 확인)
 
 Run any app **full screen** on your car's CarPlay display — sized for wide screens in Hyundai, Kia and Genesis cars (tested on the Kia EV9).
@@ -41,3 +43,38 @@ make package FINALPACKAGE=1
 
 ## 라이선스
 Apache License 2.0. [CarPlayEnable (carplay-cast)](https://github.com/EthanArbuckle/carplay-cast) by Ethan Arbuckle을 수정한 버전입니다. 자세한 내용은 [LICENSE](LICENSE)와 [NOTICE](NOTICE)를 보세요.
+
+---
+
+## English
+
+**CarScreen+** is a free jailbreak tweak that runs any app **full screen** on your car's CarPlay display. It is made for wide screens, such as those in Hyundai, Kia and Genesis cars, so apps fill the whole screen with no empty bars on the sides. (Tested on the Kia EV9.)
+
+> ⚠️ **Never watch video while driving. Use only while parked.**
+
+### Features
+- Run regular apps such as YouTube and Chrome on the CarPlay screen (Settings → CarScreen+ → Launch on CarPlay now)
+- Wide-screen fit modes: Stretch / Fill (keeps aspect ratio) / Video fill (16:9 video edge to edge)
+- Auto-hiding fullscreen button (tap once to show it, double-tap to leave fullscreen)
+- Portrait/landscape rotation handling, diagnostic log copy
+
+### Install
+Add this repo in Sileo: `https://prada097-netizen.github.io/CarScreenPlus/`
+
+- Requires: iOS 15–17 rootless jailbreak (e.g. Dopamine), arm64e
+- **RootHide** users: convert the .deb with RootHide Patcher before installing.
+- Tested: iPhone 15 Pro / iOS 17.0.3 / Dopamine RootHide / Kia EV9. Reports from other setups are welcome.
+
+### Known limitations
+- DRM apps such as Netflix and Disney+ may show a black video (iOS protection).
+- Portrait-only screens (e.g. the YouTube home screen) open in portrait and switch to landscape after a moment.
+- The settings screen is currently in Korean.
+
+### Reporting problems
+Settings → CarScreen+ → Copy diagnostic log, then paste it into [Issues](https://github.com/prada097-netizen/CarScreenPlus/issues).
+
+### Support
+CarScreen+ is free. If it helps you, you can support it on [Ko-fi](https://ko-fi.com/carscreenplus).
+
+### License
+Apache License 2.0. A modified version of [CarPlayEnable (carplay-cast)](https://github.com/EthanArbuckle/carplay-cast) by Ethan Arbuckle. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
