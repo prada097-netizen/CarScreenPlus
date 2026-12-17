@@ -18,7 +18,7 @@ Run any app **full screen** on your car's CarPlay display — sized for wide scr
 - 설정 화면 한국어·영어 지원 (아이폰 언어에 따라 자동 전환)
 
 ## 설치
-Sileo에 저장소 추가: `https://prada097-netizen.github.io/CarScreenPlus/`
+Sileo에 저장소 추가: `https://prada097-netizen.github.io/carscreenplus/`
 
 - 대상: iOS 15–17 rootless 탈옥 (Dopamine 등), arm64e
 - **RootHide** 사용자도 같은 저장소에서 바로 설치할 수 있습니다 (RootHide용 패키지 포함, 변환 필요 없음).
@@ -29,7 +29,7 @@ Sileo에 저장소 추가: `https://prada097-netizen.github.io/CarScreenPlus/`
 - 세로 전용 화면(예: 유튜브 홈)은 처음에 세로로 뜬 뒤 잠시 후 가로로 바뀝니다.
 
 ## 문제 제보
-설정 → CarScreen+ → 진단 로그 복사 후 [Issues](https://github.com/prada097-netizen/CarScreenPlus/issues)에 붙여 주세요.
+설정 → CarScreen+ → 진단 로그 복사 후 [Issues](https://github.com/prada097-netizen/carscreenplus/issues)에 붙여 주세요.
 
 ## 후원
 무료입니다. 도움이 되셨다면 후원해 주세요.
@@ -61,7 +61,7 @@ Apache License 2.0. [CarPlayEnable (carplay-cast)](https://github.com/EthanArbuc
 - Settings screen in English and Korean (follows your iPhone language)
 
 ### Install
-Add this repo in Sileo: `https://prada097-netizen.github.io/CarScreenPlus/`
+Add this repo in Sileo: `https://prada097-netizen.github.io/carscreenplus/`
 
 - Requires: iOS 15–17 rootless jailbreak (e.g. Dopamine), arm64e
 - **RootHide** users can install straight from the same repo too (a RootHide build is included, no conversion needed).
@@ -72,7 +72,7 @@ Add this repo in Sileo: `https://prada097-netizen.github.io/CarScreenPlus/`
 - Portrait-only screens (e.g. the YouTube home screen) open in portrait and switch to landscape after a moment.
 
 ### Reporting problems
-Settings → CarScreen+ → Copy Diagnostic Log, then paste it into [Issues](https://github.com/prada097-netizen/CarScreenPlus/issues).
+Settings → CarScreen+ → Copy Diagnostic Log, then paste it into [Issues](https://github.com/prada097-netizen/carscreenplus/issues).
 
 ### Support
 CarScreen+ is free. If it helps you, you can support it on [Ko-fi](https://ko-fi.com/carscreenplus).
